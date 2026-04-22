@@ -11,7 +11,7 @@ export const useHybridAI = (mode: 'cloud' | 'local') => {
             const worker = new Worker(new URL('../worker.js', import.meta.url), { type: 'module' });
             
             worker.onmessage = (e) => {
-                const { status, message, type, text } = e.data;
+                const { status, message, type: _type, text: _text } = e.data;
                 if (status) {
                     setStatus(status);
                     if (message) setMessage(message);
@@ -24,7 +24,7 @@ export const useHybridAI = (mode: 'cloud' | 'local') => {
         }
     }, [mode]);
 
-    const processAudio = useCallback((blob: Blob, sourceLang: string, targetLang: string) => {
+    const processAudio = useCallback((blob: Blob, _sourceLang: string, _targetLang: string) => {
         if (mode === 'cloud') {
             socketService.sendAudioChunk(blob);
         } else if (mode === 'local' && workerRef.current) {
